@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3 - Interactive User Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <header class="hero">
+    <h1>Interactive User Dashboard</h1>
+    <p>Task 3: JavaScript DOM Manipulation with Dynamic UI Updates</p>
+  </header>
+
+  <main class="layout">
+    <section class="controls card">
+      <h2>Controls</h2>
+      <div class="controls-grid">
+        <input id="searchInput" type="text" placeholder="Search by name, role, city..." aria-label="Search users">
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="All">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+      <div class="button-row">
+        <button id="sortNameBtn" type="button">Sort by Name (A-Z)</button>
+        <button id="toggleViewBtn" type="button">Toggle Card/List View</button>
+        <button id="resetBtn" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section class="summary card" aria-live="polite">
+      <h2>Summary</h2>
+      <div class="summary-grid">
+        <article>
+          <p class="metric" id="totalCount">0</p>
+          <p>Total Users</p>
+        </article>
+        <article>
+          <p class="metric" id="activeCount">0</p>
+          <p>Active Users</p>
+        </article>
+        <article>
+          <p class="metric" id="visibleCount">0</p>
+          <p>Visible Results</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content card">
+      <div class="content-header">
+        <h2>User List</h2>
+        <button id="addRandomUserBtn" type="button">Add Random User</button>
+      </div>
+      <ul id="userList" class="user-list" aria-live="polite"></ul>
+      <p id="emptyState" class="empty-state hidden">No users match the current filters.</p>
+    </section>
+
+    <section class="details card">
+      <h2>User Details</h2>
+      <div id="detailsPanel" class="details-panel">
+        <p>Select a user card to view details.</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="userItemTemplate">
+    <li class="user-item" tabindex="0">
+      <div>
+        <h3 class="name"></h3>
+        <p class="role"></p>
+      </div>
+      <div class="meta">
+        <span class="status-pill"></span>
+        <button class="remove-btn" type="button">Remove</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

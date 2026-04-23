@@ -1,0 +1,264 @@
+:root {
+  --bg-1: #fef8ef;
+  --bg-2: #e4f7f1;
+  --ink: #14213d;
+  --muted: #40536d;
+  --card: rgba(255, 255, 255, 0.82);
+  --line: rgba(20, 33, 61, 0.12);
+  --accent: #ff7a59;
+  --accent-2: #11a683;
+  --danger: #cc3f57;
+  --shadow: 0 18px 35px rgba(20, 33, 61, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 0% 0%, var(--bg-1), transparent 55%),
+    radial-gradient(circle at 95% 20%, #ffe9de, transparent 50%),
+    linear-gradient(135deg, #d8f1ff, var(--bg-2));
+  padding: 24px;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.15;
+  background-image: repeating-radial-gradient(circle at 0 0, transparent 0, #00000010 1px, transparent 2px);
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 18px;
+  animation: revealUp 650ms ease-out;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2vw + 1rem, 2.7rem);
+}
+
+.hero p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  backdrop-filter: blur(5px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  animation: revealUp 700ms ease-out;
+}
+
+.controls-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+  background: var(--ink);
+  color: #fff;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.summary-grid article {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.metric {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.user-list.cards {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.user-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  outline: none;
+}
+
+.user-item:focus,
+.user-item.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(255, 122, 89, 0.24);
+}
+
+.name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.role {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.status-pill {
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.status-active {
+  background: #daf7e9;
+  color: #0b835f;
+}
+
+.status-inactive {
+  background: #ffe7ec;
+  color: #a63047;
+}
+
+.status-pending {
+  background: #fff3da;
+  color: #9b6f1d;
+}
+
+.remove-btn {
+  background: var(--danger);
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.details-panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  min-height: 140px;
+}
+
+.details-panel p {
+  margin: 6px 0;
+}
+
+.empty-state {
+  margin-top: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 880px) {
+  .layout {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+
+  .controls,
+  .summary {
+    grid-column: span 2;
+  }
+
+  .controls-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}

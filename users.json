@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "Aarav Mehta",
+    "email": "aarav.mehta@example.com",
+    "role": "Frontend Developer",
+    "status": "Active",
+    "city": "Bengaluru"
+  },
+  {
+    "id": 2,
+    "name": "Diya Nair",
+    "email": "diya.nair@example.com",
+    "role": "UI Designer",
+    "status": "Inactive",
+    "city": "Chennai"
+  },
+  {
+    "id": 3,
+    "name": "Rohan Iyer",
+    "email": "rohan.iyer@example.com",
+    "role": "Backend Developer",
+    "status": "Active",
+    "city": "Hyderabad"
+  },
+  {
+    "id": 4,
+    "name": "Meera Joshi",
+    "email": "meera.joshi@example.com",
+    "role": "QA Engineer",
+    "status": "Pending",
+    "city": "Pune"
+  },
+  {
+    "id": 5,
+    "name": "Kabir Singh",
+    "email": "kabir.singh@example.com",
+    "role": "Data Analyst",
+    "status": "Active",
+    "city": "Mumbai"
+  },
+  {
+    "id": 6,
+    "name": "Ananya Rao",
+    "email": "ananya.rao@example.com",
+    "role": "Product Manager",
+    "status": "Inactive",
+    "city": "Delhi"
+  },
+  {
+    "id": 7,
+    "name": "Vikram Patel",
+    "email": "vikram.patel@example.com",
+    "role": "DevOps Engineer",
+    "status": "Active",
+    "city": "Ahmedabad"
+  },
+  {
+    "id": 8,
+    "name": "Isha Kapoor",
+    "email": "isha.kapoor@example.com",
+    "role": "Content Strategist",
+    "status": "Pending",
+    "city": "Kolkata"
+  }
+]
